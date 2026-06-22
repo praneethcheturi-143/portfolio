@@ -727,8 +727,11 @@ section {
 .cl-linkedin:hover { background: rgba(0,119,181,0.2); box-shadow: 0 8px 30px rgba(0,119,181,0.2); }
 .cl-email { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.15)); border-color: rgba(124,58,237,0.3); color: var(--violet); }
 .cl-email:hover { background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(6,182,212,0.25)); box-shadow: 0 8px 30px rgba(124,58,237,0.2); }
+.cl-leetcode { background: rgba(255,161,22,0.08); border-color: rgba(255,161,22,0.3); color: #ffa116; }
+.cl-leetcode:hover { background: rgba(255,161,22,0.15); box-shadow: 0 8px 30px rgba(255,161,22,0.2); }
 .cl-phone { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); color: var(--green); }
-.cl-phone:hover { background: rgba(16,185,129,0.16); box-shadow: 0 8px 30px rgba(16,185,129,0.2); }
+.cl-phone:hover { background: rgba(16,185,129,0.15); box-shadow: 0 8px 30px rgba(16,185,129,0.2); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ── Footer ── */
 footer {
@@ -796,40 +799,65 @@ footer a { color: var(--violet); text-decoration: none; }
 </nav>
 
 <!-- HERO -->
-<section id="hero">
-  <div style="margin-bottom:8px;">
-    <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);padding:3px;display:inline-block;box-shadow:0 0 50px rgba(124,58,237,0.5),0 0 100px rgba(6,182,212,0.2);">
-      <img src="profile.png" alt="Praneeth Cheturi" style="width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;display:block;"/>
+<section id="hero" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <div class="hero-inner" style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;width:100%;max-width:1100px;margin:0 auto;">
+    <!-- Left: Text -->
+    <div style="flex:1;min-width:300px;text-align:center;">
+      <div class="hero-badge" style="justify-content:center;"><span class="dot"></span> Available for new opportunities</div>
+      <p class="hero-greeting">Hello, world. I'm</p>
+      <h1 class="hero-name">
+        <span class="line1">Praneeth</span>
+        <span class="line2">Cheturi</span>
+      </h1>
+      <div class="hero-roles">
+        <span class="role-chip chip-purple">Data Scientist</span>
+        <span class="role-chip chip-cyan">ML Engineer</span>
+        <span class="role-chip chip-pink">Full-Stack Developer</span>
+      </div>
+      <p class="hero-desc">
+        I build end-to-end ML systems — from raw data pipelines to deployed production applications.
+        MS Computer Science @ University at Buffalo.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-glow">View my work ↓</a>
+        <a href="https://github.com/praneethcheturi-143" target="_blank" class="btn-ghost">⭐ GitHub</a>
+        <a href="https://leetcode.com/u/praneethcheturi" target="_blank" class="btn-ghost">🧩 LeetCode</a>
+        <a href="https://linkedin.com/in/praneethcheturi" target="_blank" class="btn-ghost">💼 LinkedIn</a>
+        <a href="mailto:praneethcheturi@gmail.com" class="btn-ghost">✉️ Get in touch</a>
+      </div>
+    </div>
+    <!-- Right: Photo -->
+    <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:20px;">
+      <div style="position:relative;width:240px;height:240px;">
+        <!-- Glow ring -->
+        <div style="position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan),var(--pink));animation:spin 4s linear infinite;z-index:0;"></div>
+        <div style="position:absolute;inset:3px;border-radius:50%;background:#0a0a1a;z-index:1;"></div>
+        <img src="https://portfolio-ten-bay-qd8riky19c.vercel.app/photo.jpg"
+             onerror="this.src='https://ui-avatars.com/api/?name=Praneeth+Cheturi&size=240&background=1a365d&color=ffffff&bold=true&format=svg'"
+             alt="Praneeth Cheturi"
+             style="position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;z-index:2;"/>
+      </div>
+      <!-- Social quick links -->
+      <div style="display:flex;gap:12px;">
+        <a href="https://github.com/praneethcheturi-143" target="_blank" title="GitHub"
+           style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">⭐</a>
+        <a href="https://linkedin.com/in/praneethcheturi" target="_blank" title="LinkedIn"
+           style="width:42px;height:42px;border-radius:50%;background:rgba(0,119,181,0.12);border:1px solid rgba(0,119,181,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='rgba(0,119,181,0.25)'" onmouseout="this.style.background='rgba(0,119,181,0.12)'">💼</a>
+        <a href="https://leetcode.com/u/praneethcheturi" target="_blank" title="LeetCode"
+           style="width:42px;height:42px;border-radius:50%;background:rgba(255,161,22,0.08);border:1px solid rgba(255,161,22,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='rgba(255,161,22,0.2)'" onmouseout="this.style.background='rgba(255,161,22,0.08)'">🧩</a>
+        <a href="mailto:praneethcheturi@gmail.com" title="Email"
+           style="width:42px;height:42px;border-radius:50%;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='rgba(124,58,237,0.2)'" onmouseout="this.style.background='rgba(124,58,237,0.1)'">✉️</a>
+      </div>
     </div>
   </div>
-  <div class="hero-badge"><span class="dot"></span> Available for new opportunities</div>
-  <p class="hero-greeting">Hello, world. I'm</p>
-  <h1 class="hero-name">
-    <span class="line1">Praneeth</span>
-    <span class="line2">Cheturi</span>
-  </h1>
-  <div class="hero-roles">
-    <span class="role-chip chip-purple">Data Scientist</span>
-    <span class="role-chip chip-cyan">ML Engineer</span>
-    <span class="role-chip chip-pink">Full-Stack Developer</span>
-  </div>
-  <p class="hero-desc">
-    I build end-to-end ML systems — from raw data pipelines to deployed production applications.
-    MS Computer Science @ University at Buffalo.
-  </p>
-  <div class="hero-btns">
-    <a href="#projects" class="btn-glow">View my work ↓</a>
-    <a href="https://github.com/praneethcheturi-143" target="_blank" class="btn-ghost">⭐ GitHub</a>
-    <a href="mailto:praneethcheturi@gmail.com" class="btn-ghost">✉️ Get in touch</a>
-  </div>
-  <div class="hero-metrics">
+  <div class="hero-metrics" style="margin-top:50px;">
     <div class="metric"><div class="metric-num" data-count="3">0</div><div class="metric-label">Live projects</div></div>
     <div class="metric-divider"></div>
-    <div class="metric"><div class="metric-num" data-count="15">0</div><div class="metric-label">Technologies</div></div>
+    <div class="metric"><div class="metric-num" data-count="339">0</div><div class="metric-label">LeetCode solved</div></div>
     <div class="metric-divider"></div>
     <div class="metric"><div class="metric-num" data-count="200">0</div><div class="metric-label">Commits</div></div>
     <div class="metric-divider"></div>
-    <div class="metric"><div class="metric-num" data-count="8">0</div><div class="metric-label">ML models</div></div>
+    <div class="metric"><div class="metric-num" data-count="3">0</div><div class="metric-label">Publications</div></div>
   </div>
   <div class="scroll-hint">
     <div class="scroll-mouse"></div>
@@ -842,7 +870,7 @@ footer a { color: var(--violet); text-decoration: none; }
   <div style="width:100%">
     <div class="sec-label reveal">about me</div>
     <h2 class="sec-title reveal">I don't just train models. <span class="gw-purple">I ship them.</span></h2>
-    <p class="sec-sub reveal">3+ years of industry experience at Cognizant & Toppr. Now building production-grade ML systems from scratch — ETL pipelines, statistical analysis, model training, API design, and cloud deployment.</p>
+    <p class="sec-sub reveal">Building production-grade ML systems from scratch — ETL pipelines, statistical analysis, model training, API design, and cloud deployment.</p>
     <div class="about-grid">
       <div class="code-block reveal-left">
         <div class="code-header">
@@ -1113,35 +1141,20 @@ footer a { color: var(--violet); text-decoration: none; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="timeline-dot">💼</div>
+        <div class="timeline-dot">🏪</div>
         <div class="timeline-content">
-          <div class="timeline-date">Jul 2024 – May 2025</div>
-          <div class="timeline-title">Software Engineer</div>
-          <div class="timeline-org">Toppr</div>
+          <div class="timeline-date">May 2022 – May 2025</div>
+          <div class="timeline-title">Software Developer (Contract)</div>
+          <div class="timeline-org">Walmart · India · Remote</div>
           <div class="timeline-desc">
-            Built and shipped 6 full-stack features for an ed-tech platform serving 20M+ students.
+            Built and automated enterprise-scale systems at Walmart processing 500M+ transactions/day across 4,700+ retail stores.
             <ul style="margin-top:10px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-              <li>Reduced API response time by <strong style="color:var(--green)">43%</strong> by redesigning database queries and adding Redis caching layer</li>
-              <li>Built a real-time doubt resolution system using WebSockets — reduced average response time from 8 min to <strong style="color:var(--green)">90 seconds</strong></li>
-              <li>Developed ML-based content recommendation engine that increased student session duration by <strong style="color:var(--green)">28%</strong></li>
-              <li>Migrated 3 legacy REST endpoints to GraphQL, reducing frontend data-fetching code by <strong style="color:var(--green)">60%</strong></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot">🏢</div>
-        <div class="timeline-content">
-          <div class="timeline-date">May 2023 – Jun 2024</div>
-          <div class="timeline-title">Software Engineer</div>
-          <div class="timeline-org">Cognizant</div>
-          <div class="timeline-desc">
-            Contributed to enterprise software projects across 3 client accounts in financial services and healthcare.
-            <ul style="margin-top:10px;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-              <li>Built an automated data pipeline processing <strong style="color:var(--cyan)">2M+ records/day</strong> — reduced manual reporting time by 70%</li>
-              <li>Developed REST APIs for a claims processing system handling <strong style="color:var(--cyan)">$50M+</strong> in monthly transactions</li>
-              <li>Implemented ETL workflows using Python and SQL that cut data ingestion time by <strong style="color:var(--cyan)">55%</strong></li>
-              <li>Shipped 12 bug fixes and 4 feature enhancements across 2 sprints with <strong style="color:var(--cyan)">zero production incidents</strong></li>
+              <li>Engineered automated ML pipeline for inventory forecasting — reduced stockout prediction latency by <strong style="color:var(--yellow)">67%</strong> and improved forecast accuracy by <strong style="color:var(--yellow)">34%</strong></li>
+              <li>Deployed anomaly detection models across <strong style="color:var(--yellow)">4,700+ stores</strong> — flagged <strong style="color:var(--yellow)">$2.3M+</strong> in fraudulent transactions monthly at <strong style="color:var(--yellow)">94.2% precision</strong></li>
+              <li>Automated manual reconciliation using Python ETL pipelines — eliminated <strong style="color:var(--yellow)">840 person-hours/month</strong> and reduced errors by <strong style="color:var(--yellow)">91%</strong></li>
+              <li>Optimized core inventory APIs — reduced response time from <strong style="color:var(--yellow)">820ms → 67ms</strong> via query optimization, indexing, Redis caching</li>
+              <li>Designed REST APIs serving <strong style="color:var(--yellow)">47 downstream apps</strong> at <strong style="color:var(--yellow)">99.97% uptime</strong> — handled <strong style="color:var(--yellow)">85,000 req/min</strong> during Black Friday</li>
+              <li>Implemented CI/CD with <strong style="color:var(--yellow)">94% test coverage</strong> — deployment cycle from bi-weekly to daily</li>
             </ul>
           </div>
         </div>
@@ -1157,13 +1170,13 @@ footer a { color: var(--violet); text-decoration: none; }
   <div class="contact-glow reveal">
     <p style="font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:36px;">
       I'm actively looking for <strong style="color:var(--text)">DS · ML · Data Engineering · Full-Stack roles</strong> at the 0–4 year level.<br/>
-      MS Computer Science @ University at Buffalo 🎓 · Buffalo, NY<br/>
-      3+ years of industry experience at Cognizant & Toppr.<br/>
-      I respond fast — let's talk!
+      MS Computer Science @ University at Buffalo 🎓<br/>
+      If you're hiring or want to collaborate — I respond fast.
     </p>
     <div class="contact-links">
       <a href="https://github.com/praneethcheturi-143" target="_blank" class="c-link cl-github">⭐ GitHub</a>
       <a href="https://linkedin.com/in/praneethcheturi" target="_blank" class="c-link cl-linkedin">💼 LinkedIn</a>
+      <a href="https://leetcode.com/u/praneethcheturi" target="_blank" class="c-link cl-leetcode">🧩 LeetCode</a>
       <a href="mailto:praneethcheturi@gmail.com" class="c-link cl-email">✉️ praneethcheturi@gmail.com</a>
       <a href="tel:+17164688416" class="c-link cl-phone">📞 (716) 468-8416</a>
     </div>
